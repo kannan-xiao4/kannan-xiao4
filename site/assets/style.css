@@ -78,6 +78,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
   border-bottom: 1px solid var(--line);
 }
 .wordmark { color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-inline-start: auto; }
 .header nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
 .header nav a { text-decoration: none; }
 .nav-label-short { display: none; }
@@ -167,8 +168,10 @@ footer small { font-size: inherit; }
   .header .wordmark { flex: none; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
   .header .wordmark span, .header .nav-home, .nav-label-full { display: none; }
   .nav-label-short { display: inline; }
+  .header-actions { flex: 1; min-width: 0; }
   .header nav {
     flex: 1;
+    min-width: 0;
     flex-wrap: nowrap;
     gap: 0;
     font-size: .8125rem;
