@@ -137,17 +137,25 @@ write('', config.name, config.description, `
 <section class="home-section" aria-labelledby="blog-heading"><h2 id="blog-heading">ブログ</h2><div class="home-section-content">${postRows(posts.slice(0,3))}<a class="section-more" href="${url('blog/')}">記事一覧</a></div></section>
 <section class="home-section" aria-labelledby="reading-heading"><h2 id="reading-heading">読書記録</h2><div class="home-section-content"><p>技術や組織・マネジメントの本から、SFなどの小説まで。読んだ本と、読んでいる本を年ごとに残しています。</p><a href="${url('docs/reading.html')}">読書記録を読む</a></div></section>
 <section class="home-section" aria-labelledby="links-heading"><h2 id="links-heading">外部リンク</h2><div class="home-section-content"><ul class="inline-links">${config.links.slice(0,3).map(link => `<li><a href="${esc(link.url)}">${esc(link.name)}</a></li>`).join('')}</ul><a class="section-more" href="${url('links/')}">リンク一覧</a></div></section>`);
+function pageHeading(title, { kicker, details = '' } = {}) {
+  const subtitle = kicker ? `<p class="page-kicker" lang="en">${esc(kicker)}</p>` : '';
+  return `<div class="page-heading">${subtitle}<h1>${esc(title)}</h1>${details}</div>`;
+}
+
 for (const doc of docs) {
   const source = fs.readFileSync(`docs/${doc.file}.md`, 'utf8').replace(/^# .*\r?\n/, '').replace(/\[プロフィールに戻る\]\(\.\.\/README\.md\)\r?\n/, '');
   if (doc.file === 'reading') {
-    const { content } = renderReading(source, { md, esc, url });
+    const { content } = renderReading(source, { md, esc, url, pageHeading });
     write('docs/reading.html', doc.title, doc.description, content);
     continue;
   }
   const { html, headings } = render(source, `docs/${doc.file}.md`);
-  write(`docs/${doc.file}.html`, doc.title, doc.description, `<div class="page-heading">${doc.kicker ? `<p class="page-kicker" lang="en">${esc(doc.kicker)}</p>` : ''}<h1>${doc.title}</h1></div><details class="toc"><summary>目次</summary><nav aria-label="ページ内の目次">${headings.map(h => `<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav></details><article class="prose">${html}</article>`);
+  write(`docs/${doc.file}.html`, doc.title, doc.description, `${pageHeading(doc.title, { kicker: doc.kicker })}<details class="toc"><summary>目次</summary><nav aria-label="ページ内の目次">${headings.map(h => `<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav></details><article class="prose">${html}</article>`);
 }
-write('blog/', 'ブログ', '開発・チーム運営・学びについての記録。', `<div class="page-heading"><p class="page-kicker" lang="en">ARTICLES &amp; ESSAYS</p><h1>ブログ</h1><p>開発・チーム運営・学びについての記録。</p>${rssLink}</div><section class="post-list" aria-label="記事一覧">${postRows(posts)}</section>`);
+write('blog/', 'ブログ', '開発・チーム運営・学びについての記録。', `${pageHeading('ブログ', {
+  kicker: 'ARTICLES & ESSAYS',
+  details: `<p>開発・チーム運営・学びについての記録。</p>${rssLink}`,
+})}<section class="post-list" aria-label="記事一覧">${postRows(posts)}</section>`);
 for (const p of posts) {
   const { html } = render(p.body, p.source);
   write(`blog/${p.file}.html`, p.title, p.description, `<div class="page-heading article-heading"><a class="back" href="${url('blog/')}">← 記事一覧</a><p class="post-date"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span>${esc(p.category)}</span></p><h1>${esc(p.title)}</h1><p>${esc(p.description)}</p></div><article class="prose blog-prose">${html}<div class="article-end"><p>Takashi Kannan</p><a href="${url('blog/')}">← 記事一覧へ</a></div></article>`, 'blog/');

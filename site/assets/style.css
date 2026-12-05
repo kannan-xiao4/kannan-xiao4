@@ -224,8 +224,7 @@ footer { align-items: center; }
 }
 
 /* Reading shelf: Markdown text is rendered as individual book cards. */
-.reading-heading h1 { font-size: 30px; margin-bottom: 12px; }
-.reading-heading .book-count { margin-top: 20px; font-size: 13px; }
+.page-heading > .book-count { margin-top: 20px; font-size: 13px; }
 .reading-tools { display: grid; grid-template-columns: minmax(0,1fr) 155px; gap: 16px; padding: 20px; background: var(--surface); border-radius: 8px; }
 .reading-tools label { display: block; font-size: 13px; margin-bottom: 6px; }
 .reading-tools input, .reading-tools select { width: 100%; min-height: 44px; border: 1px solid var(--input-border); border-radius: 5px; background: var(--page); color: var(--text); padding: 8px 10px; font: inherit; font-size: 14px; }
