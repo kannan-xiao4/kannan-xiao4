@@ -88,6 +88,13 @@ function render(source, sourcePath) {
           }
         }
       }
+      if (token.type === 'image') {
+        const src = token.attrGet('src');
+        if (src && !/^(?:[a-z]+:|\/\/|#)/i.test(src)) {
+          const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), src));
+          if (resolved.startsWith('site/assets/')) token.attrSet('src', url(resolved.slice('site/'.length)));
+        }
+      }
       if (token.children) walk(token.children);
     }
   }
