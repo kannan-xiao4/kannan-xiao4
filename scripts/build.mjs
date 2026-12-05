@@ -14,8 +14,8 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const md = new MarkdownIt({ html: false, linkify: true, typographer: true });
 const slug = s => s.toLowerCase().replace(/[^\p{L}\p{N}_\-\s]/gu, '').replace(/\s/g, '-');
 const docs = [
-  { file: 'career', title: '経歴・技術実績', description: 'Unity・C++・WebRTCから、プロダクト開発とチームマネジメントまで。' },
-  { file: 'personal-projects', title: '個人制作', description: 'ゲーム、技術サンプル、Webアプリ、開発ツールなどを新しい順に紹介しています。' },
+  { file: 'career', kicker: 'CAREER & EXPERIENCE', title: '経歴・技術実績', description: 'Unity・C++・WebRTCから、プロダクト開発とチームマネジメントまで。' },
+  { file: 'personal-projects', kicker: 'PERSONAL PROJECTS', title: '個人制作', description: 'ゲーム、技術サンプル、Webアプリ、開発ツールなどを新しい順に紹介しています。' },
   { file: 'approach', title: '開発・チーム運営の考え', description: '開発基盤、育成、権限移譲。作り手が本来の仕事に集中できる環境をつくる。' },
   { file: 'reading', title: '読書記録', description: '技術・組織・マネジメントからSFなどの小説まで。読んだ本と、読んでいる本の記録。' }
 ];
@@ -58,9 +58,12 @@ const themeOptions = [
   ['light', 'ライト', 'light_mode'],
   ['dark', 'ダーク', 'dark_mode'],
 ];
-const themePicker = `<button type="button" class="theme-cycle" aria-label="配色を切り替える" hidden>${themeOptions.map(([value, label, icon]) =>
-  `<img data-mode="${value}" data-label="${label}" src="${url(`assets/icons/${icon}.svg`)}" width="20" height="20" alt="" hidden>`
-).join('')}</button>`;
+const themePicker = `<div class="theme-picker" role="group" aria-label="配色" hidden>
+  <div class="theme-choices">${themeOptions.map(([value, label, icon]) =>
+    `<button type="button" data-theme-choice="${value}" aria-label="${label}" title="${label}" aria-pressed="false"><img src="${url(`assets/icons/${icon}.svg`)}" width="20" height="20" alt=""></button>`
+  ).join('')}</div>
+  <button type="button" class="theme-cycle" aria-label="配色を切り替える"></button>
+</div>`;
 function shell(title, description, route, content, active = route) {
   const home = route === '';
   const identity = `<img src="${url('assets/avatar.png')}" width="40" height="40" alt="GitHubのプロフィール画像"><span>Takashi Kannan</span>`;
@@ -137,9 +140,9 @@ for (const doc of docs) {
     continue;
   }
   const { html, headings } = render(source, `docs/${doc.file}.md`);
-  write(`docs/${doc.file}.html`, doc.title, doc.description, `<div class="page-heading"><h1>${doc.title}</h1></div><details class="toc"><summary>目次</summary><nav aria-label="ページ内の目次">${headings.map(h => `<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav></details><article class="prose">${html}</article>`);
+  write(`docs/${doc.file}.html`, doc.title, doc.description, `<div class="page-heading">${doc.kicker ? `<p class="page-kicker" lang="en">${doc.kicker}</p>` : ''}<h1>${doc.title}</h1></div><details class="toc"><summary>目次</summary><nav aria-label="ページ内の目次">${headings.map(h => `<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav></details><article class="prose">${html}</article>`);
 }
-write('blog/', 'ブログ', '開発・チーム運営・学びについての記録。', `<div class="page-heading"><h1>ブログ</h1><p>開発・チーム運営・学びについての記録。</p>${rssLink}</div><section class="post-list" aria-label="記事一覧">${postRows(posts)}</section>`);
+write('blog/', 'ブログ', '開発・チーム運営・学びについての記録。', `<div class="page-heading"><p class="page-kicker" lang="en">ARTICLES &amp; ESSAYS</p><h1>ブログ</h1><p>開発・チーム運営・学びについての記録。</p>${rssLink}</div><section class="post-list" aria-label="記事一覧">${postRows(posts)}</section>`);
 for (const p of posts) {
   const { html } = render(p.body, p.source);
   write(`blog/${p.file}.html`, p.title, p.description, `<div class="page-heading article-heading"><a class="back" href="${url('blog/')}">← 記事一覧</a><p class="post-date"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span>${esc(p.category)}</span></p><h1>${esc(p.title)}</h1><p>${esc(p.description)}</p></div><article class="prose blog-prose">${html}<div class="article-end"><p>Takashi Kannan</p><a href="${url('blog/')}">← 記事一覧へ</a></div></article>`, 'blog/');

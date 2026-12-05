@@ -84,7 +84,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .nav-label-short { display: none; }
 .header nav a:hover { text-decoration: underline; }
 .header nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
-.theme-cycle {
+.theme-picker { flex: none; }
+.theme-choices { display: flex; }
+.theme-picker button {
   display: grid;
   place-items: center;
   flex: none;
@@ -96,10 +98,19 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
   background: transparent;
   cursor: pointer;
 }
-.theme-cycle:hover { background: var(--surface-hover); }
-:root[data-theme='dark'] .theme-cycle img { filter: invert(1); }
+.theme-picker button:hover { background: var(--surface-hover); }
+:root[data-theme='dark'] .theme-picker img { filter: invert(1); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-cycle img { filter: invert(1); }
+  :root:not([data-theme]) .theme-picker img { filter: invert(1); }
+}
+.theme-picker button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+.theme-picker .theme-cycle { display: none; }
+@media (max-width: 700px) {
+  .theme-picker .theme-choices { display: none; }
+  .theme-picker .theme-cycle { display: grid; }
 }
 .skip { position: fixed; top: -100px; left: 16px; padding: 8px 16px; background: var(--page); z-index: 2; }
 .skip:focus { top: 8px; }
@@ -131,6 +142,7 @@ p { margin: 16px 0; }
 .inline-links { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; padding: 0; margin: 0; font-size: 15px; }
 .page-heading { margin-bottom: 32px; }
 .page-heading > p:not(.post-date) { color: var(--muted); font-size: 15px; }
+.page-heading > .page-kicker { font-size: 12px; letter-spacing: .16em; margin: 0 0 10px; }
 .page-heading > a { font-size: 14px; }
 .toc { margin: 0 0 32px; font-size: 14px; }
 .toc summary { cursor: pointer; width: fit-content; }
@@ -220,7 +232,6 @@ footer { align-items: center; }
 }
 
 /* Reading shelf: Markdown text is rendered as individual book cards. */
-.reading-kicker { font-size: 12px !important; letter-spacing: .16em; color: var(--muted); margin: 0 0 10px; }
 .reading-heading h1 { font-size: 30px; margin-bottom: 12px; }
 .reading-heading .book-count { margin-top: 20px; font-size: 13px; }
 .reading-tools { display: grid; grid-template-columns: minmax(0,1fr) 155px; gap: 16px; padding: 20px; background: var(--surface); border-radius: 8px; }

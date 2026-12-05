@@ -12,23 +12,30 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('.theme-cycle');
-    const icons = [...button.querySelectorAll('img')];
-    let current = icons.findIndex(icon => icon.dataset.mode === (root.dataset.theme ?? 'system'));
+    const picker = document.querySelector('.theme-picker');
+    const cycle = picker.querySelector('.theme-cycle');
+    const choices = [...picker.querySelectorAll('[data-theme-choice]')];
 
-    function render() {
-      for (const [index, icon] of icons.entries()) icon.hidden = index !== current;
-      const label = icons[current].dataset.label;
-      const nextLabel = icons[(current + 1) % icons.length].dataset.label;
-      button.title = `配色：${label}。次は${nextLabel}`;
-      button.setAttribute('aria-label', button.title);
+    function nextChoice() {
+      const current = choices.findIndex(choice => choice.dataset.themeChoice === (root.dataset.theme ?? 'system'));
+      return choices[(current + 1) % choices.length];
     }
 
-    render();
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      current = (current + 1) % icons.length;
-      const theme = icons[current].dataset.mode;
+    function render() {
+      const theme = root.dataset.theme ?? 'system';
+      for (const choice of choices) {
+        const selected = choice.dataset.themeChoice === theme;
+        choice.setAttribute('aria-pressed', String(selected));
+        if (selected) {
+          cycle.replaceChildren(choice.querySelector('img').cloneNode());
+          cycle.title = `配色：${choice.title}。次は${nextChoice().title}`;
+          cycle.setAttribute('aria-label', cycle.title);
+        }
+      }
+    }
+
+    function apply(choice) {
+      const theme = choice.dataset.themeChoice;
       if (theme === 'system') delete root.dataset.theme;
       else root.dataset.theme = theme;
       render();
@@ -38,6 +45,11 @@
       } catch {
         // The selection still applies to this page.
       }
-    });
+    }
+
+    for (const choice of choices) choice.addEventListener('click', () => apply(choice));
+    cycle.addEventListener('click', () => apply(nextChoice()));
+    render();
+    picker.hidden = false;
   });
 })();
