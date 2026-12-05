@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { projects, writeProjectsDoc } from './projects.mjs';
@@ -9,6 +10,10 @@ writeProjectsDoc();
 const config = JSON.parse(fs.readFileSync('site/config.json', 'utf8'));
 const base = (process.env.SITE_BASE_PATH ?? config.basePath).replace(/\/$/, '');
 const url = (p = '') => `${base}/${p}`;
+const headerAssets = Object.fromEntries(['theme.js', 'style.css'].map(file => {
+  const version = createHash('sha256').update(fs.readFileSync(`site/assets/${file}`)).digest('hex').slice(0, 12);
+  return [file, `${url(`assets/${file}`)}?v=${version}`];
+}));
 const absolute = p => `${config.origin}${url(p)}`;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md = new MarkdownIt({ html: false, linkify: true, typographer: true });
@@ -71,7 +76,7 @@ function shell(title, description, route, content, active = route) {
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title === config.name ? title : `${title} — ${config.name}`)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${absolute(route)}"><meta property="og:type" content="${route.startsWith('blog/') && route !== 'blog/' ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${absolute(route)}"><meta property="og:locale" content="ja_JP">
-<script src="${url('assets/theme.js')}"></script><link rel="icon" href="${url('assets/avatar.png')}" type="image/png"><link rel="stylesheet" href="${url('assets/style.css')}"><link rel="alternate" type="application/rss+xml" title="${config.name} Blog" href="${url('feed.xml')}"></head>
+<script src="${headerAssets['theme.js']}"></script><link rel="icon" href="${url('assets/avatar.png')}" type="image/png"><link rel="stylesheet" href="${headerAssets['style.css']}"><link rel="alternate" type="application/rss+xml" title="${config.name} Blog" href="${url('feed.xml')}"></head>
 <body${home ? ' class="home"' : ''}><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="wordmark" href="${url()}" aria-label="${esc(config.name)} ホーム">${identity}</a><div class="header-actions"><nav aria-label="メインナビゲーション">${nav.map(([path, label, shortLabel]) => `<a href="${url(path)}"${path === '' ? ' class="nav-home"' : ''}${path === active ? ' aria-current="page"' : ''}>${shortLabel ? `<span class="nav-label-full">${label}</span><span class="nav-label-short">${shortLabel}</span>` : label}</a>`).join('')}</nav>${themePicker}</div></header>
 <main id="main">${content}</main><footer><small>© ${new Date().getFullYear()} Takashi Kannan</small><div class="footer-links social-links"><a href="${url('links/')}"${active === 'links/' ? ' aria-current="page"' : ''}>リンク一覧</a>${socialLinks}</div></footer></body></html>`;
 }
@@ -140,7 +145,7 @@ for (const doc of docs) {
     continue;
   }
   const { html, headings } = render(source, `docs/${doc.file}.md`);
-  write(`docs/${doc.file}.html`, doc.title, doc.description, `<div class="page-heading">${doc.kicker ? `<p class="page-kicker" lang="en">${doc.kicker}</p>` : ''}<h1>${doc.title}</h1></div><details class="toc"><summary>目次</summary><nav aria-label="ページ内の目次">${headings.map(h => `<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav></details><article class="prose">${html}</article>`);
+  write(`docs/${doc.file}.html`, doc.title, doc.description, `<div class="page-heading">${doc.kicker ? `<p class="page-kicker" lang="en">${esc(doc.kicker)}</p>` : ''}<h1>${doc.title}</h1></div><details class="toc"><summary>目次</summary><nav aria-label="ページ内の目次">${headings.map(h => `<a href="#${esc(h.id)}">${esc(h.title)}</a>`).join('')}</nav></details><article class="prose">${html}</article>`);
 }
 write('blog/', 'ブログ', '開発・チーム運営・学びについての記録。', `<div class="page-heading"><p class="page-kicker" lang="en">ARTICLES &amp; ESSAYS</p><h1>ブログ</h1><p>開発・チーム運営・学びについての記録。</p>${rssLink}</div><section class="post-list" aria-label="記事一覧">${postRows(posts)}</section>`);
 for (const p of posts) {

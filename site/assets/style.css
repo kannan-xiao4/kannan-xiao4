@@ -18,30 +18,25 @@
   --surface-hover: #eef4fa;
 }
 
-@supports (color: light-dark(white, black)) {
-  :root {
-    color-scheme: light dark;
-    --text: light-dark(#24292f, #e6edf3);
-    --muted: light-dark(#59636e, #aab6c3);
-    --link: light-dark(#0969da, #8ec2ff);
-    --line: light-dark(#d8dee4, #465362);
-    --page: light-dark(#fff, #161b22);
-    --surface: light-dark(#f6f8fa, #212833);
-    --input-border: light-dark(#c5ccd4, #718091);
-    --placeholder: light-dark(#f1f4f7, #263341);
-    --subtle-line: light-dark(#e2e7ec, #455565);
-    --placeholder-spine: light-dark(#d2dbe4, #5a7189);
-    --placeholder-text: light-dark(#687581, #b5c6d8);
-    --badge-text: light-dark(#3d556d, #b7d7f6);
-    --badge: light-dark(#f0f5f9, #263b52);
-    --divider: light-dark(#e7ebef, #384656);
-    --preview-text: light-dark(#536678, #b5c6d8);
-    --surface-hover: light-dark(#eef4fa, #2b3d50);
-    --icon-tile: light-dark(transparent, #f6f8fa);
-  }
-
-  :root[data-theme='light'] { color-scheme: light; }
-  :root[data-theme='dark'] { color-scheme: dark; }
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+  --text: #e6edf3;
+  --muted: #aab6c3;
+  --link: #8ec2ff;
+  --line: #465362;
+  --page: #161b22;
+  --surface: #212833;
+  --input-border: #718091;
+  --placeholder: #263341;
+  --subtle-line: #455565;
+  --placeholder-spine: #5a7189;
+  --placeholder-text: #b5c6d8;
+  --badge-text: #b7d7f6;
+  --badge: #263b52;
+  --divider: #384656;
+  --preview-text: #b5c6d8;
+  --surface-hover: #2b3d50;
+  --icon-tile: #f6f8fa;
 }
 
 * { box-sizing: border-box; }
@@ -99,10 +94,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
   cursor: pointer;
 }
 .theme-picker button:hover { background: var(--surface-hover); }
-:root[data-theme='dark'] .theme-picker img { filter: invert(1); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-picker img { filter: invert(1); }
-}
+:root[data-color-scheme="dark"] .theme-picker img { filter: invert(1); }
 .theme-picker button[aria-pressed="true"] {
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--input-border);

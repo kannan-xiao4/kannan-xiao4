@@ -20,7 +20,7 @@ for (const file of pages) {
     let target = file;
     if (pathname) {
       assert.ok(pathname.startsWith(`${base}/`), `${file}: base path missing in ${href}`);
-      const local = pathname.slice(base.length + 1);
+      const local = pathname.slice(base.length + 1).split('?')[0];
       target = `dist/${local}${!local || local.endsWith('/') ? 'index.html' : ''}`;
     }
     assert.ok(fs.existsSync(target), `${file}: missing ${href}`);
