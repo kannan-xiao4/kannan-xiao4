@@ -4,13 +4,51 @@
   --muted: #59636e;
   --link: #0969da;
   --line: #d8dee4;
+  --page: #fff;
+  --surface: #f6f8fa;
+  --input-border: #c5ccd4;
+  --placeholder: #f1f4f7;
+  --subtle-line: #e2e7ec;
+  --placeholder-spine: #d2dbe4;
+  --placeholder-text: #687581;
+  --badge-text: #3d556d;
+  --badge: #f0f5f9;
+  --divider: #e7ebef;
+  --preview-text: #536678;
+  --surface-hover: #eef4fa;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    color-scheme: light dark;
+    --text: light-dark(#24292f, #e6edf3);
+    --muted: light-dark(#59636e, #aab6c3);
+    --link: light-dark(#0969da, #8ec2ff);
+    --line: light-dark(#d8dee4, #465362);
+    --page: light-dark(#fff, #161b22);
+    --surface: light-dark(#f6f8fa, #212833);
+    --input-border: light-dark(#c5ccd4, #718091);
+    --placeholder: light-dark(#f1f4f7, #263341);
+    --subtle-line: light-dark(#e2e7ec, #455565);
+    --placeholder-spine: light-dark(#d2dbe4, #5a7189);
+    --placeholder-text: light-dark(#687581, #b5c6d8);
+    --badge-text: light-dark(#3d556d, #b7d7f6);
+    --badge: light-dark(#f0f5f9, #263b52);
+    --divider: light-dark(#e7ebef, #384656);
+    --preview-text: light-dark(#536678, #b5c6d8);
+    --surface-hover: light-dark(#eef4fa, #2b3d50);
+    --icon-tile: light-dark(transparent, #f6f8fa);
+  }
+
+  :root[data-theme='light'] { color-scheme: light; }
+  :root[data-theme='dark'] { color-scheme: dark; }
 }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 100px; }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--page);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
   font-size: 16px;
@@ -30,7 +68,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #fff;
+  background: var(--page);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -45,7 +83,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .nav-label-short { display: none; }
 .header nav a:hover { text-decoration: underline; }
 .header nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
-.skip { position: fixed; top: -100px; left: 16px; padding: 8px 16px; background: #fff; z-index: 2; }
+.skip { position: fixed; top: -100px; left: 16px; padding: 8px 16px; background: var(--page); z-index: 2; }
 .skip:focus { top: 8px; }
 main { padding-block: 40px 56px; }
 h1, h2, h3 { font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
@@ -89,9 +127,9 @@ p { margin: 16px 0; }
 .prose img { max-width: 100%; height: auto; }
 .prose table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 14px; margin: 24px 0; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; min-width: 120px; }
-.prose th { background: #f6f8fa; }
-.prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: #f6f8fa; padding: 2px 5px; border-radius: 3px; }
-.prose pre { overflow-x: auto; padding: 16px; background: #f6f8fa; line-height: 1.65; }
+.prose th { background: var(--surface); }
+.prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: var(--surface); padding: 2px 5px; border-radius: 3px; }
+.prose pre { overflow-x: auto; padding: 16px; background: var(--surface); line-height: 1.65; }
 .prose pre code { padding: 0; }
 .prose blockquote { margin-inline: 0; padding-left: 20px; border-left: 3px solid var(--line); color: var(--muted); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 32px; }
@@ -104,6 +142,16 @@ p { margin: 16px 0; }
 .muted { color: var(--muted); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 20px 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 footer small { font-size: inherit; }
+.theme-picker select {
+  margin-inline-start: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+.theme-picker select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .footer-links { display: flex; gap: 20px; }
 
 @media (max-width: 600px) {
@@ -144,10 +192,10 @@ footer small { font-size: inherit; }
 .section-more { display: inline-block; margin-top: 24px; font-size: 14px; }
 
 /* Original brand marks; link names are supplied to assistive technology. */
-.service-icon { display: block; width: 20px; height: 20px; object-fit: contain; }
+.service-icon { display: block; width: 20px; height: 20px; object-fit: contain; border-radius: 2px; background: var(--icon-tile, transparent); box-shadow: 0 0 0 4px var(--icon-tile, transparent); }
 .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; text-decoration: none; border-radius: 4px; }
-.icon-link:hover { background: #f6f8fa; }
+.icon-link:hover { background: var(--surface); }
 footer { align-items: center; }
 .project-date-note { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .project-preview { padding-block: 22px; }
@@ -165,9 +213,9 @@ footer { align-items: center; }
 .reading-kicker { font-size: 12px !important; letter-spacing: .16em; color: var(--muted); margin: 0 0 10px; }
 .reading-heading h1 { font-size: 30px; margin-bottom: 12px; }
 .reading-heading .book-count { margin-top: 20px; font-size: 13px; }
-.reading-tools { display: grid; grid-template-columns: minmax(0,1fr) 155px; gap: 16px; padding: 20px; background: #f6f8fa; border-radius: 8px; }
+.reading-tools { display: grid; grid-template-columns: minmax(0,1fr) 155px; gap: 16px; padding: 20px; background: var(--surface); border-radius: 8px; }
 .reading-tools label { display: block; font-size: 13px; margin-bottom: 6px; }
-.reading-tools input, .reading-tools select { width: 100%; min-height: 44px; border: 1px solid #c5ccd4; border-radius: 5px; background: #fff; color: var(--text); padding: 8px 10px; font: inherit; font-size: 14px; }
+.reading-tools input, .reading-tools select { width: 100%; min-height: 44px; border: 1px solid var(--input-border); border-radius: 5px; background: var(--page); color: var(--text); padding: 8px 10px; font: inherit; font-size: 14px; }
 .reading-tools input:focus-visible, .reading-tools select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .reading-year-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 14px; font-size: 14px; }
 .reading-cover-note { font-size: 12px; color: var(--muted); margin: 0 0 32px; }
@@ -179,19 +227,19 @@ footer { align-items: center; }
 .book-card-heading { display: grid; grid-template-columns: 106px minmax(0,1fr); gap: 18px; padding: 20px; }
 .book-cover { width: 106px; min-height: 150px; display: flex; align-items: flex-start; justify-content: center; text-decoration: none; }
 .book-cover img { display: block; width: 106px; height: 150px; object-fit: contain; object-position: center top; }
-.book-placeholder { width: 106px; height: 150px; background: #f1f4f7; border: 1px solid #e2e7ec; border-left: 5px solid #d2dbe4; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #687581; font-size: 11px; }
+.book-placeholder { width: 106px; height: 150px; background: var(--placeholder); border: 1px solid var(--subtle-line); border-left: 5px solid var(--placeholder-spine); display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--placeholder-text); font-size: 11px; }
 .book-placeholder > :first-child { font-size: 25px; margin-bottom: 10px; }
-.book-status { font-size: 11px; color: #3d556d; background: #f0f5f9; padding: 2px 7px; display: inline-block; margin: 0 0 8px; border-radius: 3px; }
+.book-status { font-size: 11px; color: var(--badge-text); background: var(--badge); padding: 2px 7px; display: inline-block; margin: 0 0 8px; border-radius: 3px; }
 .book-info h3 { font-size: 15px; margin: 0 0 10px; line-height: 1.65; }
 .book-info h3 a { color: var(--text); text-decoration: none; }
 .book-info h3 a:hover { color: var(--link); text-decoration: underline; }
 .book-author { font-size: 12px; color: var(--muted); margin: 0 0 8px; overflow-wrap: anywhere; line-height: 1.7; }
 .book-source { font-size: 12px; }
-.book-review { border-top: 1px solid #e7ebef; padding: 0 20px; }
+.book-review { border-top: 1px solid var(--divider); padding: 0 20px; }
 .book-review summary { font-size: 13px; color: var(--link); cursor: pointer; padding: 12px 0; }
 .book-review .prose { font-size: 14px; padding-bottom: 8px; }
 .book-review .prose p { margin-block: 0 18px; }
-.book-empty-note { padding: 12px 20px; border-top: 1px solid #e7ebef; color: var(--muted); font-size: 12px; margin: 0; }
+.book-empty-note { padding: 12px 20px; border-top: 1px solid var(--divider); color: var(--muted); font-size: 12px; margin: 0; }
 .reading-about { border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; }
 .reading-about summary { cursor: pointer; }
 [hidden] { display: none !important; }
@@ -205,11 +253,11 @@ footer { align-items: center; }
 }
 
 /* Link previews identify the destination; site icons are not enlarged into covers. */
-.book-link-preview { width: 106px; min-height: 150px; border: 1px solid #e2e7ec; background: #f6f8fa; border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px 8px; text-align: center; color: #536678; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.book-link-preview { width: 106px; min-height: 150px; border: 1px solid var(--subtle-line); background: var(--surface); border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px 8px; text-align: center; color: var(--preview-text); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
 .book-cover .book-site-icon { width: 32px; height: 32px; object-fit: contain; }
 .book-link-symbol { font-size: 26px; line-height: 32px; }
 .book-preview-label { font-size: 10px; color: var(--muted); }
-.book-cover-link:hover .book-link-preview { border-color: var(--link); background: #eef4fa; }
+.book-cover-link:hover .book-link-preview { border-color: var(--link); background: var(--surface-hover); }
 .book-image-credit { font-size: 10px; color: var(--muted); line-height: 1.7; margin: 0 0 8px; }
 @media (max-width: 640px) {
   .book-link-preview { width: 96px; min-height: 136px; }
