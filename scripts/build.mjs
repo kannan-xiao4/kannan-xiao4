@@ -58,9 +58,9 @@ const themeOptions = [
   ['light', 'ライト', 'light_mode'],
   ['dark', 'ダーク', 'dark_mode'],
 ];
-const themePicker = `<div class="theme-picker" role="group" aria-label="配色" hidden>${themeOptions.map(([value, label, icon]) =>
-  `<button type="button" data-theme-choice="${value}" aria-label="${label}" title="${label}" aria-pressed="false"><img src="${url(`assets/icons/${icon}.svg`)}" width="20" height="20" alt=""></button>`
-).join('')}</div>`;
+const themePicker = `<button type="button" class="theme-cycle" aria-label="配色を切り替える" hidden>${themeOptions.map(([value, label, icon]) =>
+  `<img data-mode="${value}" data-label="${label}" src="${url(`assets/icons/${icon}.svg`)}" width="20" height="20" alt="" hidden>`
+).join('')}</button>`;
 function shell(title, description, route, content, active = route) {
   const home = route === '';
   const identity = `<img src="${url('assets/avatar.png')}" width="40" height="40" alt="GitHubのプロフィール画像"><span>Takashi Kannan</span>`;
@@ -69,8 +69,8 @@ function shell(title, description, route, content, active = route) {
 <title>${esc(title === config.name ? title : `${title} — ${config.name}`)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${absolute(route)}"><meta property="og:type" content="${route.startsWith('blog/') && route !== 'blog/' ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${absolute(route)}"><meta property="og:locale" content="ja_JP">
 <script src="${url('assets/theme.js')}"></script><link rel="icon" href="${url('assets/avatar.png')}" type="image/png"><link rel="stylesheet" href="${url('assets/style.css')}"><link rel="alternate" type="application/rss+xml" title="${config.name} Blog" href="${url('feed.xml')}"></head>
-<body${home ? ' class="home"' : ''}><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="wordmark" href="${url()}" aria-label="${esc(config.name)} ホーム">${identity}</a><nav aria-label="メインナビゲーション">${nav.map(([path, label, shortLabel]) => `<a href="${url(path)}"${path === '' ? ' class="nav-home"' : ''}${path === active ? ' aria-current="page"' : ''}>${shortLabel ? `<span class="nav-label-full">${label}</span><span class="nav-label-short">${shortLabel}</span>` : label}</a>`).join('')}</nav></header>
-<main id="main">${content}</main><footer><small>© ${new Date().getFullYear()} Takashi Kannan</small>${themePicker}<div class="footer-links social-links"><a href="${url('links/')}"${active === 'links/' ? ' aria-current="page"' : ''}>リンク一覧</a>${socialLinks}</div></footer></body></html>`;
+<body${home ? ' class="home"' : ''}><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="wordmark" href="${url()}" aria-label="${esc(config.name)} ホーム">${identity}</a><nav aria-label="メインナビゲーション">${nav.map(([path, label, shortLabel]) => `<a href="${url(path)}"${path === '' ? ' class="nav-home"' : ''}${path === active ? ' aria-current="page"' : ''}>${shortLabel ? `<span class="nav-label-full">${label}</span><span class="nav-label-short">${shortLabel}</span>` : label}</a>`).join('')}</nav>${themePicker}</header>
+<main id="main">${content}</main><footer><small>© ${new Date().getFullYear()} Takashi Kannan</small><div class="footer-links social-links"><a href="${url('links/')}"${active === 'links/' ? ' aria-current="page"' : ''}>リンク一覧</a>${socialLinks}</div></footer></body></html>`;
 }
 function write(route, title, description, content, active) {
   const target = `dist/${route.endsWith('/') || !route ? `${route}index.html` : route}`;

@@ -83,6 +83,23 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .nav-label-short { display: none; }
 .header nav a:hover { text-decoration: underline; }
 .header nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
+.theme-cycle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-cycle:hover { background: var(--surface-hover); }
+:root[data-theme='dark'] .theme-cycle img { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-cycle img { filter: invert(1); }
+}
 .skip { position: fixed; top: -100px; left: 16px; padding: 8px 16px; background: var(--page); z-index: 2; }
 .skip:focus { top: 8px; }
 main { padding-block: 40px 56px; }
@@ -142,44 +159,11 @@ p { margin: 16px 0; }
 .muted { color: var(--muted); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 20px 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 footer small { font-size: inherit; }
-.theme-picker {
-  display: inline-flex;
-  flex: none;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-}
-.theme-picker button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-.theme-picker img { display: block; }
-:root[data-theme='dark'] .theme-picker img { filter: invert(1); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-picker img { filter: invert(1); }
-}
-.theme-picker button:hover { background: var(--surface-hover); }
-.theme-picker button[aria-pressed='true'] {
-  background: var(--page);
-  border-color: var(--input-border);
-}
-.theme-picker button:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; }
 .footer-links { display: flex; gap: 20px; }
 
 @media (max-width: 600px) {
   .header, main, footer { width: calc(100% - 40px); }
-  footer { display: grid; justify-content: start; justify-items: start; }
-  .header { flex-wrap: nowrap; gap: 10px; padding-block: 20px 16px; }
+  .header { width: calc(100% - 24px); flex-wrap: nowrap; gap: 6px; padding-block: 20px 16px; }
   .header .wordmark { flex: none; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
   .header .wordmark span, .header .nav-home, .nav-label-full { display: none; }
   .nav-label-short { display: inline; }
