@@ -22,34 +22,23 @@
   syncColorScheme();
 
   document.addEventListener('DOMContentLoaded', () => {
-    const picker = document.querySelector('.theme-picker');
-    if (!picker) return;
-    const cycle = picker.querySelector('.theme-cycle');
-    const choices = [...picker.querySelectorAll('[data-theme-choice]')];
+    const button = document.querySelector('.theme-cycle');
+    if (!button) return;
 
-    function nextChoice() {
-      const current = choices.findIndex(choice => choice.dataset.themeChoice === (root.dataset.theme ?? 'system'));
-      return choices[(current + 1) % choices.length];
+    function nextTheme() {
+      return root.dataset.colorScheme === 'dark' ? 'light' : 'dark';
     }
 
     function render() {
       syncColorScheme();
-      const theme = root.dataset.theme ?? 'system';
-      for (const choice of choices) {
-        const selected = choice.dataset.themeChoice === theme;
-        choice.setAttribute('aria-pressed', String(selected));
-        if (selected) {
-          cycle.replaceChildren(choice.querySelector('img').cloneNode());
-          cycle.title = `配色：${choice.title}。次は${nextChoice().title}`;
-          cycle.setAttribute('aria-label', cycle.title);
-        }
-      }
+      const label = nextTheme() === 'dark' ? 'ダークに切り替える' : 'ライトに切り替える';
+      button.title = label;
+      button.setAttribute('aria-label', label);
     }
 
-    function apply(choice) {
-      const theme = choice.dataset.themeChoice;
-      if (theme === 'system') delete root.dataset.theme;
-      else root.dataset.theme = theme;
+    button.addEventListener('click', () => {
+      const theme = nextTheme();
+      root.dataset.theme = theme;
       render();
 
       try {
@@ -57,12 +46,9 @@
       } catch {
         // The selection still applies to this page.
       }
-    }
-
-    for (const choice of choices) choice.addEventListener('click', () => apply(choice));
-    cycle.addEventListener('click', () => apply(nextChoice()));
-    if (system.addEventListener) system.addEventListener('change', syncColorScheme);
-    else system.addListener(syncColorScheme);
+    });
+    if (system.addEventListener) system.addEventListener('change', render);
+    else system.addListener(render);
     window.addEventListener('pageshow', event => {
       if (event.persisted) {
         restoreTheme();
@@ -71,6 +57,6 @@
     });
 
     render();
-    picker.hidden = false;
+    button.hidden = false;
   });
 })();

@@ -58,17 +58,10 @@ const socialLinks = config.socials.map(social => {
   const href = social.name === 'RSS' ? url('feed.xml') : config.links.find(link => link.name === social.name).url;
   return iconLink(social.name, href, social.icon);
 }).join('');
-const themeOptions = [
-  ['system', '端末設定', 'devices'],
-  ['light', 'ライト', 'light_mode'],
-  ['dark', 'ダーク', 'dark_mode'],
-];
-const themePicker = `<div class="theme-picker" role="group" aria-label="配色" hidden>
-  <div class="theme-choices">${themeOptions.map(([value, label, icon]) =>
-    `<button type="button" data-theme-choice="${value}" aria-label="${label}" title="${label}" aria-pressed="false"><img src="${url(`assets/icons/${icon}.svg`)}" width="20" height="20" alt=""></button>`
-  ).join('')}</div>
-  <button type="button" class="theme-cycle" aria-label="配色を切り替える"></button>
-</div>`;
+const themePicker = `<button type="button" class="theme-cycle" aria-label="配色を切り替える" hidden>
+  <img data-theme-icon="light" src="${url('assets/icons/light_mode.svg')}" width="20" height="20" alt="">
+  <img data-theme-icon="dark" src="${url('assets/icons/dark_mode.svg')}" width="20" height="20" alt="">
+</button>`;
 function shell(title, description, route, content, active = route) {
   const home = route === '';
   const identity = `<img src="${url('assets/avatar.png')}" width="40" height="40" alt="GitHubのプロフィール画像"><span>Takashi Kannan</span>`;
