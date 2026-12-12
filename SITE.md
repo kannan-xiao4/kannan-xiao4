@@ -64,6 +64,10 @@ npm run preview
 
 http://127.0.0.1:4173/kannan-xiao4/ を開いてください。編集後は再度`npm run build`を実行するとプレビューに反映されます。`npm run check`で内部リンク・ページ内の目次・画像やCSSの参照先を検証します。
 
+## アクセス解析
+
+Cloudflare Web Analytics の計測タグを `scripts/build.mjs` の共通HTMLテンプレートに配置しています。個別ページには追加せず、全ページで共通のタグを使用してください。計測用サイトトークンは公開HTMLに含まれる識別子です。管理画面は https://dash.cloudflare.com/ です。
+
 ## 公開設定
 
 GitHubのSettings → Pages → Build and deployment → Sourceは「GitHub Actions」を使用します。ワークフローは`.github/workflows/pages.yml`です。生成された`dist/`はコミットしません。
